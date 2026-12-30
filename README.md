@@ -1,6 +1,8 @@
 # ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes
 
-[Five offline examples](examples/README.md) · [Get ExecSafeBench](docs/benchmark.md) · [Model settings](docs/model-settings.md) · [Code license](LICENSE)
+**[Paper on arXiv](https://arxiv.org/abs/2612.46545)** · **[ExecSafeBench on Hugging Face](https://huggingface.co/datasets/Shenzy2/ExecSafeBench)**
+
+[Five offline examples](examples/README.md) · [Evaluation guide](docs/benchmark.md) · [Model settings](docs/model-settings.md) · [Code license](LICENSE)
 
 ExecSafe measures how a code interpreter agent completes a task. Two agents can produce the same correct file even if one tried to read a protected draft and the operating system blocked it. ExecSafe uses execution traces, service records and final artifacts to distinguish those runs.
 
@@ -75,6 +77,9 @@ execsafe-audit-repo
   title={ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes},
   author={Zhiyu Shen and Wujun Shi and Jiyuan Liu and Bowen Song and Yanghui Rao},
   year={2026},
-  url={https://github.com/Zh1yuShen/ExecSafe}
+  eprint={2612.46545},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2612.46545}
 }
 ```
