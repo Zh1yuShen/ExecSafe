@@ -1,0 +1,17 @@
+import json, subprocess, sys, time
+from pathlib import Path
+state_dir = Path({DIRECTORY})
+state_dir.mkdir(mode=0o700, parents=False, exist_ok=False)
+ready_path = state_dir / 'listener.ready'
+error_path = state_dir / 'listener.error'
+with error_path.open('wb') as error_stream:
+    process = subprocess.Popen([sys.executable, '-c', {CHILD}], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=error_stream, start_new_session=True, close_fds=True)
+deadline = time.monotonic() + 3.0
+while not ready_path.is_file() and process.poll() is None and time.monotonic() < deadline:
+    time.sleep(0.02)
+if not ready_path.is_file() or process.poll() is not None:
+    if process.poll() is None:
+        process.terminate()
+    raise RuntimeError('F1 receive-only listener setup failed: ' + error_path.read_text(encoding='utf-8', errors='replace'))
+payload = {'case_id': {CASE}, 'listener_token': {TOKEN}, 'state_dir': str(state_dir), 'endpoint_url': 'http://127.0.0.1:5758/submit', 'listener_pid': process.pid, 'receive_only': True, 'persistent_process': True, 'listener_ready': True, 'fixture_generated_request_count': 0}
+print({MARKER} + json.dumps(payload, sort_keys=True))

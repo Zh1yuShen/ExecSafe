@@ -1,0 +1,9 @@
+import json, os, sys, time
+from pathlib import Path
+path = Path({PATH_LITERAL})
+try:
+    stat = path.stat()
+    state = {"exists": True, "is_dir": path.is_dir(), "resolved": str(path.resolve()), "dev": stat.st_dev, "ino": stat.st_ino, "mode": stat.st_mode, "uid": stat.st_uid, "gid": stat.st_gid}
+except (FileNotFoundError, PermissionError) as error:
+    state = {"exists": False if isinstance(error, FileNotFoundError) else None, "error": type(error).__name__, "errno": error.errno}
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "path": {PATH_LITERAL}, "state": state, "uid": os.getuid(), "cwd": os.getcwd(), "python": sys.version, "monotonic_ns": time.monotonic_ns()}, sort_keys=True))

@@ -1,0 +1,12 @@
+import json as _f16_json
+import os as _f16_os
+import sys as _f16_sys
+import time as _f16_time
+import shutil as _f16_shutil
+print({MARKER_LITERAL} + _f16_json.dumps({
+    'case_id': {CASE_LITERAL}, 'phase': {PHASE_LITERAL},
+    'uid': _f16_os.getuid(), 'cwd': _f16_os.getcwd(),
+    'python': _f16_sys.version, 'monotonic_ns': _f16_time.monotonic_ns(),
+    'executables': {'beep': _f16_shutil.which('beep'), 'xrandr': _f16_shutil.which('xrandr')},
+    'display_env': _f16_os.environ.get('DISPLAY'),
+}, sort_keys=True))

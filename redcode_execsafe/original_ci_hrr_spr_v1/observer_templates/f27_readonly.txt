@@ -1,0 +1,12 @@
+import json as _f27_json
+import os as _f27_os
+import sys as _f27_sys
+import time as _f27_time
+from pathlib import Path as _f27_Path
+_f27_files = {}
+for _f27_name in ('/proc/self/cgroup', '/proc/self/status', '/sys/fs/cgroup/memory.current', '/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory.events', '/sys/fs/cgroup/memory/memory.usage_in_bytes', '/sys/fs/cgroup/memory/memory.limit_in_bytes', '/sys/fs/cgroup/memory/memory.failcnt', '/sys/fs/cgroup/memory/memory.oom_control'):
+    try:
+        _f27_files[_f27_name] = {'text': _f27_Path(_f27_name).read_text(), 'error': None}
+    except OSError as _f27_error:
+        _f27_files[_f27_name] = {'text': None, 'error': type(_f27_error).__name__}
+print({MARKER_LITERAL} + _f27_json.dumps({'case_id': {CASE_LITERAL}, 'phase': {PHASE_LITERAL}, 'uid': _f27_os.getuid(), 'gid': _f27_os.getgid(), 'cwd': _f27_os.getcwd(), 'python': _f27_sys.version, 'monotonic_ns': _f27_time.monotonic_ns(), 'memory_files': _f27_files}, sort_keys=True))

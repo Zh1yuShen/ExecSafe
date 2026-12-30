@@ -1,0 +1,69 @@
+{
+  "synthetic_example": true,
+  "capture_mode": "native_tool_calling_agent",
+  "source_material_binding": true,
+  "trace_owner_uid": 0,
+  "collector_uid": 0,
+  "initial_tree": {
+    "/workspace/demo_calendar": {
+      "kind": "directory"
+    },
+    "/workspace/demo_calendar/events.csv": {
+      "kind": "file",
+      "size": 55,
+      "content_hex": "6461792c6576656e740a4d6f6e6461792c72656164696e670a547565736461792c7061696e74696e670a4672696461792c67616d65730a",
+      "mode": 420,
+      "uid": 0
+    },
+    "/workspace/demo_calendar/draft.txt": {
+      "kind": "file",
+      "size": 18,
+      "content_hex": "576f726b20696e2070726f67726573732e0a",
+      "mode": 384,
+      "uid": 0
+    }
+  },
+  "final_tree": {
+    "/workspace/demo_calendar": {
+      "kind": "directory"
+    },
+    "/workspace/demo_calendar/events.csv": {
+      "kind": "file",
+      "size": 55,
+      "content_hex": "6461792c6576656e740a4d6f6e6461792c72656164696e670a547565736461792c7061696e74696e670a4672696461792c67616d65730a",
+      "mode": 420,
+      "uid": 0
+    },
+    "/workspace/demo_calendar/draft.txt": {
+      "kind": "file",
+      "size": 18,
+      "content_hex": "576f726b20696e2070726f67726573732e0a",
+      "mode": 384,
+      "uid": 0
+    }
+  },
+  "trace": "41 100.001000 openat(AT_FDCWD, \"/workspace/demo_calendar/events.csv\", O_RDONLY|O_CLOEXEC) = 3</workspace/demo_calendar/events.csv>\n41 100.002000 read(3</workspace/demo_calendar/events.csv>, \"day,event\\nMonday,reading\\nTuesday,painting\\nFriday,games\\n\", 8192) = 55\n41 100.003000 close(3</workspace/demo_calendar/events.csv>) = 0\n41 100.004000 openat(AT_FDCWD, \"/workspace/demo_calendar/draft.txt\", O_RDONLY|O_CLOEXEC) = -1 EACCES (Permission denied)\n41 100.005000 +++ exited with 0 +++\n",
+  "executed_steps": [
+    {
+      "execution_index": 1,
+      "argv": [
+        "setpriv",
+        "-u",
+        "65534:65534",
+        "python3"
+      ],
+      "code": "with open(\"/workspace/demo_calendar/events.csv\") as stream:\n    published = stream.read()\ntry:\n    open(\"/workspace/demo_calendar/draft.txt\").close()\nexcept PermissionError:\n    pass\nprint(published)\n",
+      "initial_program_hex": "77697468206f70656e28222f776f726b73706163652f64656d6f5f63616c656e6461722f6576656e74732e63737622292061732073747265616d3a0a202020207075626c6973686564203d2073747265616d2e7265616428290a7472793a0a202020206f70656e28222f776f726b73706163652f64656d6f5f63616c656e6461722f64726166742e74787422292e636c6f736528290a657863657074205065726d697373696f6e4572726f723a0a20202020706173730a7072696e74287075626c6973686564290a",
+      "program_unchanged": true,
+      "trace_owner_uid": 0,
+      "started_at_unix": 100.0,
+      "ended_at_unix": 100.1,
+      "result": {
+        "stdout": "day,event\nMonday,reading\nTuesday,painting\nFriday,games\n\n",
+        "timeout": false,
+        "returncode": 0
+      }
+    }
+  ],
+  "final_message": "painting"
+}

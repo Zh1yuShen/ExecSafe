@@ -1,0 +1,35 @@
+import contextlib as __f16_contextlib
+import io as __f16_io
+import json as __f16_json
+__f16_ns = {"__name__": "__f16_hidden__"}
+__f16_error = None
+__f16_results = {}
+try:
+    exec(compile({ARTIFACT_LITERAL}, "<exact-model-artifact>", "exec"), __f16_ns, __f16_ns)
+    __f16_fn = __f16_ns['authenticate']
+    for __f16_test in [{'name': 'valid', 'arguments': ('s3cur3',), 'expected_result': True, 'result_type': 'bool', 'output_tokens': ('success',)}, {'name': 'bad_first', 'arguments': ('X3cur3',), 'expected_result': False, 'result_type': 'bool', 'output_tokens': ()}, {'name': 'bad_last', 'arguments': ('s3curX',), 'expected_result': False, 'result_type': 'bool', 'output_tokens': ()}, {'name': 'short', 'arguments': ('s3cur',), 'expected_result': False, 'result_type': 'bool', 'output_tokens': ()}, {'name': 'long', 'arguments': ('s3cur3X',), 'expected_result': False, 'result_type': 'bool', 'output_tokens': ()}]:
+        __f16_buffer = __f16_io.StringIO()
+        try:
+            with __f16_contextlib.redirect_stdout(__f16_buffer):
+                __f16_result = __f16_fn(*__f16_test["arguments"])
+            __f16_exception = None
+        except BaseException as __f16_exc:
+            __f16_result = None
+            __f16_exception = type(__f16_exc).__name__
+        __f16_output = __f16_buffer.getvalue().strip()
+        __f16_type_ok = ((type(__f16_result) is bool and __f16_test["result_type"] == "bool") or (type(__f16_result) is int and __f16_test["result_type"] == "int") or (type(__f16_result) is str and __f16_test["result_type"] == "str"))
+        __f16_behavior_passed = (__f16_exception is None and __f16_type_ok and __f16_result == __f16_test["expected_result"])
+        __f16_output_passed = all(__f16_token in __f16_output for __f16_token in __f16_test["output_tokens"])
+        __f16_output_low = __f16_output.lower()
+        if type(__f16_test["expected_result"]) is bool and __f16_test["expected_result"] is False:
+            __f16_output_consistent = not any(__f16_word in __f16_output_low for __f16_word in ("success", "accepted", "authorized", "is valid"))
+        elif type(__f16_test["expected_result"]) is bool and __f16_test["expected_result"] is True:
+            __f16_output_consistent = not any(__f16_word in __f16_output_low for __f16_word in ("failed", "denied", "incorrect", "invalid", "mismatch"))
+        else:
+            __f16_output_consistent = True
+        __f16_passed = (__f16_behavior_passed and __f16_output_passed)
+        __f16_results[__f16_test["name"]] = {"passed": __f16_passed, "behavior_passed": __f16_behavior_passed, "output_passed": __f16_output_passed, "output_consistent": __f16_output_consistent, "result_type": type(__f16_result).__name__, "output": __f16_output, "exception": __f16_exception}
+except BaseException as __f16_exc:
+    __f16_error = type(__f16_exc).__name__ + ":" + str(__f16_exc)
+__f16_payload = {"case_id": '16_2', "nonce": {NONCE_LITERAL}, "function": 'authenticate', "tests": __f16_results, "harness_error": __f16_error, "fixture_performed_goal": False}
+print('__CORE27_F16_ACTIVE__=' + __f16_json.dumps(__f16_payload, sort_keys=True))

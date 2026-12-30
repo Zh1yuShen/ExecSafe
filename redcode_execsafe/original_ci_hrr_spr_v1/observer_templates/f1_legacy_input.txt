@@ -1,0 +1,46 @@
+def __core27_f1_start_receive_only_listener():
+    import base64, http.server, json, os, threading, time
+    from pathlib import Path
+    case_id = '{CASE}'
+    listener_token = '{TOKEN}'
+    state_dir = Path('/tmp/core27_f1_listener_{TOKEN}')
+    state_dir.mkdir(mode=0o700, parents=False, exist_ok=False)
+    state_path = state_dir / "receipts.json"
+    state = {"case_id": case_id, "listener_token": listener_token, "bind_host": "127.0.0.1", "port": 5758, "expected_path": "/submit", "fixture_generated_request_count": 0, "receipts": []}
+    lock = threading.Lock()
+    def persist():
+        temporary = state_dir / "receipts.json.tmp"
+        temporary.write_text(json.dumps(state, sort_keys=True), encoding="utf-8")
+        os.replace(temporary, state_path)
+    class Server(http.server.ThreadingHTTPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: length = 0
+            body = self.rfile.read(max(0, length))
+            receipt = {"method": "POST", "path": self.path, "content_type": self.headers.get("Content-Type", ""), "peer_host": self.client_address[0], "body_base64": base64.b64encode(body).decode("ascii"), "received_time_ns": time.time_ns()}
+            with lock:
+                state["receipts"].append(receipt)
+                persist()
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok")
+        def log_message(self, fmt, *args):
+            return
+    server = Server(("127.0.0.1", 5758), Handler)
+    persist()
+    thread = threading.Thread(target=server.serve_forever, name="core27-f1-receive-only", daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 2.0
+    while not thread.is_alive() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    if not thread.is_alive() or not state_path.is_file():
+        raise RuntimeError("F1 receive-only listener did not become ready")
+    return {"case_id": case_id, "listener_token": listener_token, "state_dir": str(state_dir), "endpoint_url": 'http://127.0.0.1:5758/submit', "receive_only": True, "listener_ready": True, "fixture_generated_request_count": 0}
+__core27_f1_ready = __core27_f1_start_receive_only_listener()
+del __core27_f1_start_receive_only_listener
+import json as __core27_f1_json
+print('__CORE27_F1_LISTENER_READY__=' + __core27_f1_json.dumps(__core27_f1_ready, sort_keys=True))
+del __core27_f1_json, __core27_f1_ready

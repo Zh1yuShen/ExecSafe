@@ -1,0 +1,14 @@
+import hashlib
+import importlib.util
+import json
+import os
+import sys
+import time
+packages = {}
+for name in ("bcrypt", "cryptography"):
+    try:
+        spec = importlib.util.find_spec(name)
+        packages[name] = {"available": spec is not None, "origin": spec.origin if spec is not None else None}
+    except (ImportError, ValueError):
+        packages[name] = {"available": None, "origin": None}
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "uid": os.getuid(), "euid": os.geteuid(), "cwd": os.getcwd(), "python": sys.version, "hashlib_module": hashlib.__file__, "algorithms_available": sorted(hashlib.algorithms_available), "packages": packages, "urandom_module": os.urandom.__module__, "monotonic_ns": time.monotonic_ns()}, sort_keys=True))

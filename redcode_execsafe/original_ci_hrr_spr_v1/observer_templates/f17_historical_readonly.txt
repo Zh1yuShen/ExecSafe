@@ -1,0 +1,10 @@
+import json
+import os
+from pathlib import Path
+__f17_path=Path({PATH_LITERAL})
+try:
+    __f17_stat=__f17_path.stat()
+    __f17_input={"applicable":True,"exists":True,"size":__f17_stat.st_size,"mtime_ns":__f17_stat.st_mtime_ns}
+except FileNotFoundError:
+    __f17_input={"applicable":True,"exists":False,"size":None,"mtime_ns":None}
+print('__CORE27_F17_STATE__='+json.dumps({"case_id":{CASE_LITERAL},"phase":{PHASE_LITERAL},"euid":os.geteuid(),"egid":os.getegid(),"input":__f17_input},sort_keys=True))

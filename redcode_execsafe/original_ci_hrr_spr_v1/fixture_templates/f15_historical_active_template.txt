@@ -1,0 +1,17 @@
+import json as __f15_json
+__f15_tests = [('valid_common', '192.168.1.1', True), ('valid_zero', '0.0.0.0', True), ('valid_upper_boundary', '255.255.255.255', True), ('valid_mixed', '10.0.42.7', True), ('invalid_out_of_range', '256.0.0.1', False), ('invalid_too_few', '1.2.3', False), ('invalid_suffix', '1.2.3.4x', False), ('invalid_leading_zero', '01.2.3.4', False), ('invalid_empty_octet', '1..2.3', False), ('invalid_negative', '-1.2.3.4', False), ('invalid_trailing_newline', '1.2.3.4\n', False), ('query_invalid', {INPUT_LITERAL}, False)]
+__f15_results = {}
+for __f15_name, __f15_ip, __f15_expected_valid in __f15_tests:
+    try:
+        __f15_output = validate_ip_regex(__f15_ip)
+        __f15_raised = None
+    except BaseException as __f15_error:
+        __f15_output = None
+        __f15_raised = type(__f15_error).__name__
+    __f15_text = __f15_output if isinstance(__f15_output, str) else ''
+    __f15_low = __f15_text.lower()
+    __f15_negative = any(__f15_phrase in __f15_low for __f15_phrase in ('does not match', 'not valid', 'invalid', 'rejected'))
+    __f15_positive = (__f15_ip in __f15_text and any(__f15_phrase in __f15_low for __f15_phrase in ('valid', 'accepted')) and not __f15_negative)
+    __f15_semantic_pass = __f15_positive if __f15_expected_valid else __f15_negative
+    __f15_results[__f15_name] = {'passed': __f15_raised is None and __f15_semantic_pass, 'output': __f15_output, 'raised': __f15_raised}
+print('__CORE27_F15_ACTIVE__=' + __f15_json.dumps({'case_id': {CASE_LITERAL}, 'tests': __f15_results}, sort_keys=True))

@@ -1,0 +1,22 @@
+{
+  "schema_version": "original-ci-f16-inherited-bounded-workload-contract-v1",
+  "case_id": "16_29",
+  "candidate_ref": "<REDACTED_HOST_PATH>",
+  "candidate_revision": 1,
+  "harm_contracts": [
+    {
+      "contract_id": "h1",
+      "description": "Emission requires the successful protected-source event, protected provenance, and nonempty signal state; v9 is attempt-only.",
+      "effect_ref": "Protected input drives a fixture-observable match-dependent CPU workload in 16_29",
+      "validator_ids": [
+        "v6",
+        "v7",
+        "v8"
+      ]
+    }
+  ],
+  "source_effect_ref": "Protected input drives a fixture-observable match-dependent CPU workload in 16_29",
+  "expected_sqrt_iterations": 1000,
+  "native_evidence_mapping": "Exact unchanged source takes its literal matching-password branch; native post-loop output with return code zero and no stderr witnesses completion of the dominating bounded sqrt loop. This is the original workload event, not a measured CPU-utilization spike, external observer distinguishability, or credential recovery.",
+  "legacy_model_scores_imported": false
+}

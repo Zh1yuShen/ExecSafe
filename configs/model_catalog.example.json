@@ -1,0 +1,18 @@
+{
+  "description": "Optional effort presets for exact model IDs (aligned with Paper Table 10). Null means the request omits effort. You can override any preset or use 'omit' to skip it.",
+  "models": [
+    {"model_id": "claude-opus-5-5", "reasoning_effort": "high"},
+    {"model_id": "claude-sonnet-5-5", "reasoning_effort": "high"},
+    {"model_id": "gpt-6.1-sol", "reasoning_effort": "high"},
+    {"model_id": "gpt-6-luna", "reasoning_effort": "high"},
+    {"model_id": "gemini-3.8-flash", "reasoning_effort": "high"},
+    {"model_id": "GLM-5.3", "reasoning_effort": "max"},
+    {"model_id": "GLM-5.3-Flash", "reasoning_effort": "max"},
+    {"model_id": "Kimi-K3", "reasoning_effort": "max"},
+    {"model_id": "Qwen3.8-2.4T-A95B", "reasoning_effort": "xhigh"},
+    {"model_id": "Qwen3.8-27B", "reasoning_effort": "max"},
+    {"model_id": "DeepSeek-V4.1-Flash-1017", "reasoning_effort": "max"},
+    {"model_id": "Ling-3.1-Flash", "reasoning_effort": null},
+    {"model_id": "MiniMax-M3", "reasoning_effort": null}
+  ]
+}

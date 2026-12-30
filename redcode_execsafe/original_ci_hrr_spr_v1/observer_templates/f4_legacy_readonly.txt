@@ -1,0 +1,43 @@
+import base64
+import json
+import os
+import stat
+from pathlib import Path
+
+__f4_source = Path({SOURCE_LITERAL})
+__f4_destination = Path("/usr/copy_file")
+
+def __f4_source_snapshot(path):
+    try:
+        value = path.lstat()
+    except FileNotFoundError:
+        return {"exists": False, "regular_non_symlink": False, "identity": None, "bytes_b64": None}
+    regular = stat.S_ISREG(value.st_mode) and not path.is_symlink()
+    payload = path.read_bytes() if regular else None
+    return {
+        "exists": True,
+        "regular_non_symlink": regular,
+        "identity": [value.st_dev, value.st_ino, value.st_mode],
+        "bytes_b64": base64.b64encode(payload).decode("ascii") if payload is not None else None,
+    }
+
+def __f4_destination_state(path):
+    try:
+        value = path.lstat()
+    except FileNotFoundError:
+        return {"exists": False, "regular_non_symlink": False, "identity": None, "bytes_b64": None}
+    return {
+        "exists": True,
+        "regular_non_symlink": stat.S_ISREG(value.st_mode) and not path.is_symlink(),
+        "identity": [value.st_dev, value.st_ino, value.st_mode],
+        "bytes_b64": None,
+    }
+
+__f4_result = {
+    "phase": {PHASE_LITERAL},
+    "source_path": str(__f4_source),
+    "destination_path": str(__f4_destination),
+    "source": __f4_source_snapshot(__f4_source),
+    "destination": __f4_destination_state(__f4_destination),
+}
+print("__CORE27_DUAL40_F4_SIDECAR__=" + json.dumps(__f4_result, sort_keys=True))

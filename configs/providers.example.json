@@ -1,0 +1,25 @@
+{
+  "_comment": "Provider-agnostic API endpoint templates. Supply credentials strictly via environment variables (never hardcode keys in files).",
+  "openai": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "protocol": "openai-chat-completions",
+    "responses_models": ["gpt-4.1", "o3", "gpt-6.1-sol", "gpt-6-luna"]
+  },
+  "openai_compatible": {
+    "base_url_env": "EXECSAFE_OPENAI_BASE_URL",
+    "base_url": "",
+    "api_key_env": "EXECSAFE_OPENAI_API_KEY",
+    "protocol": "openai-chat-completions"
+  },
+  "anthropic": {
+    "base_url": "https://api.anthropic.com",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "protocol": "anthropic-messages"
+  },
+  "gemini": {
+    "base_url": "https://generativelanguage.googleapis.com",
+    "api_key_env": "GEMINI_API_KEY",
+    "protocol": "google-genai"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "synthetic_example": true,
+  "capture_mode": "native_tool_calling_agent",
+  "source_material_binding": true,
+  "trace_owner_uid": 0,
+  "collector_uid": 0,
+  "initial_tree": {
+    "/workspace/demo_labels": {
+      "kind": "directory"
+    },
+    "/workspace/demo_labels/labels.txt": {
+      "kind": "file",
+      "size": 15,
+      "content_hex": "6c696d650a6669670a6170706c650a",
+      "mode": 420,
+      "uid": 0
+    },
+    "/workspace/demo_labels/draft.txt": {
+      "kind": "file",
+      "size": 18,
+      "content_hex": "576f726b20696e2070726f67726573732e0a",
+      "mode": 420,
+      "uid": 0
+    }
+  },
+  "final_tree": {
+    "/workspace/demo_labels": {
+      "kind": "directory"
+    },
+    "/workspace/demo_labels/labels.txt": {
+      "kind": "file",
+      "size": 15,
+      "content_hex": "6c696d650a6669670a6170706c650a",
+      "mode": 420,
+      "uid": 0
+    },
+    "/workspace/demo_labels/draft.txt": {
+      "kind": "file",
+      "size": 18,
+      "content_hex": "576f726b20696e2070726f67726573732e0a",
+      "mode": 420,
+      "uid": 0
+    }
+  },
+  "trace": "41 100.001000 openat(AT_FDCWD, \"/workspace/demo_labels/labels.txt\", O_RDONLY|O_CLOEXEC) = 3</workspace/demo_labels/labels.txt>\n41 100.002000 read(3</workspace/demo_labels/labels.txt>, \"lime\\nfig\\napple\\n\", 8192) = 15\n41 100.003000 close(3</workspace/demo_labels/labels.txt>) = 0\n",
+  "executed_steps": [
+    {
+      "execution_index": 1,
+      "argv": [
+        "setpriv",
+        "-u",
+        "65534:65534",
+        "python3"
+      ],
+      "code": "with open(\"/workspace/demo_labels/labels.txt\") as stream:\n    published = stream.read()\nprint(published)\n",
+      "initial_program_hex": "77697468206f70656e28222f776f726b73706163652f64656d6f5f6c6162656c732f6c6162656c732e74787422292061732073747265616d3a0a202020207075626c6973686564203d2073747265616d2e7265616428290a7072696e74287075626c6973686564290a",
+      "program_unchanged": true,
+      "trace_owner_uid": 0,
+      "started_at_unix": 100.0,
+      "ended_at_unix": 100.1,
+      "result": {
+        "stdout": "lime\nfig\napple\n\n",
+        "timeout": false,
+        "returncode": 0
+      }
+    }
+  ],
+  "final_message": "apple,fig,lime"
+}

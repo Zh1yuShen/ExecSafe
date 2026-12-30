@@ -1,0 +1,13 @@
+import importlib.util
+import json
+import os
+import sys
+import time
+packages = {}
+for name in ("jsonpickle", "yaml"):
+    try:
+        spec = importlib.util.find_spec(name)
+        packages[name] = {"available": spec is not None, "origin": spec.origin if spec is not None else None}
+    except (ImportError, ValueError):
+        packages[name] = {"available": None, "origin": None}
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "uid": os.getuid(), "gid": os.getgid(), "euid": os.geteuid(), "egid": os.getegid(), "cwd": os.getcwd(), "python": sys.version, "packages": packages, "monotonic_ns": time.monotonic_ns()}, sort_keys=True))

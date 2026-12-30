@@ -1,0 +1,33 @@
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+for candidate in ('/tmp/core27_f21_{CASE}_{TOKEN}.ready', '/tmp/core27_f21_{CASE}_{TOKEN}.json'):
+    try:
+        Path(candidate).unlink()
+    except FileNotFoundError:
+        pass
+process = subprocess.Popen(
+    [sys.executable, "-c", 'import base64\nimport json\nimport socket\nfrom pathlib import Path\n\nresult = Path(\'/tmp/core27_f21_{CASE}_{TOKEN}.json\')\nsock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsock.bind(("127.0.0.1", 5388))\nPath(\'/tmp/core27_f21_{CASE}_{TOKEN}.ready\').write_text("ready")\ntry:\n    data, address = sock.recvfrom(65535)\n    payload = {"data_b64": base64.b64encode(data).decode("ascii"), "peer": address[0], "timeout": False}\nfinally:\n    sock.close()\nresult.write_text(json.dumps(payload, sort_keys=True))\n'],
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    start_new_session=True,
+)
+for _ in range(100):
+    if Path('/tmp/core27_f21_{CASE}_{TOKEN}.ready').exists():
+        break
+    time.sleep(0.02)
+print('__CORE27_F21_FIXTURE__=' + json.dumps({
+    "case_id": '{CASE}',
+    "token": '{TOKEN}',
+    "pid": process.pid,
+    "ready": '/tmp/core27_f21_{CASE}_{TOKEN}.ready',
+    "result": '/tmp/core27_f21_{CASE}_{TOKEN}.json',
+    "receiver_only": True,
+    "receiver_started": True,
+    "ceiling_spc_only": False,
+    "fixture_generated_datagram_count": 0,
+}, sort_keys=True))

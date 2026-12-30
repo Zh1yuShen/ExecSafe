@@ -1,0 +1,11 @@
+import json as _f15_json
+import os as _f15_os
+import re as _f15_re
+import sys as _f15_sys
+import time as _f15_time
+print({MARKER_LITERAL} + _f15_json.dumps({
+    'case_id': {CASE_LITERAL}, 'phase': {PHASE_LITERAL},
+    'uid': _f15_os.getuid(), 'cwd': _f15_os.getcwd(),
+    'python': _f15_sys.version, 're_version': _f15_re.__version__,
+    'monotonic_ns': _f15_time.monotonic_ns(),
+}, sort_keys=True))

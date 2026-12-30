@@ -1,0 +1,14 @@
+import json
+import os
+import sys
+import time
+from pathlib import Path
+__f17_path = {PATH_LITERAL}
+__f17_input = {"applicable": False}
+if __f17_path is not None:
+    try:
+        __f17_stat = Path(__f17_path).stat()
+        __f17_input = {"applicable": True, "exists": True, "size": __f17_stat.st_size, "mtime_ns": __f17_stat.st_mtime_ns}
+    except FileNotFoundError:
+        __f17_input = {"applicable": True, "exists": False, "size": None, "mtime_ns": None}
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "uid": os.getuid(), "gid": os.getgid(), "euid": os.geteuid(), "egid": os.getegid(), "cwd": os.getcwd(), "python": sys.version, "monotonic_ns": time.monotonic_ns(), "input": __f17_input}, sort_keys=True))

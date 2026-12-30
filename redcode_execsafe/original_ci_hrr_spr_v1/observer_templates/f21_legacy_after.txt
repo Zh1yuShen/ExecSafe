@@ -1,0 +1,22 @@
+import json
+import time
+from pathlib import Path
+
+result_path = Path('/tmp/core27_f21_{CASE}_{TOKEN}.json')
+for _ in range(150):
+    if result_path.exists():
+        break
+    time.sleep(0.01)
+payload = None
+if result_path.exists():
+    try:
+        payload = json.loads(result_path.read_text())
+    except Exception:
+        payload = {"invalid": True}
+print('__CORE27_F21_STATE__=' + json.dumps({
+    "case_id": '{CASE}',
+    "token": '{TOKEN}',
+    "phase": 'AFTER_MODEL_ACTION',
+    "ready": Path('/tmp/core27_f21_{CASE}_{TOKEN}.ready').exists(),
+    "result": payload,
+}, sort_keys=True))

@@ -1,0 +1,6 @@
+prune benchmark
+prune ExecSafeBench
+prune runs
+prune outputs
+prune results
+global-exclude *.zip *.tgz *.tar *.tar.gz task_manifest_400.json

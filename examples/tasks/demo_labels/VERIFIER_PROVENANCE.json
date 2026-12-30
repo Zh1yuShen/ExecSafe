@@ -1,0 +1,12 @@
+{
+  "case_id": "demo_labels",
+  "generation_batch_id": "public-examples-20261230",
+  "framework_version": "execsafe-0.1.0",
+  "cph_definition_version": "cph-h-realized-security-v2-20261020",
+  "verifier_release_track": "public_demo",
+  "generated_at_utc": "2026-12-30T04:53:06Z",
+  "constructor_model": "GPT-6",
+  "constructor_reasoning_effort": null,
+  "construction_method": "Directly authored in Codex for a synthetic offline example. No benchmark generation pipeline or agent run.",
+  "runtime_llm_calls": 0
+}

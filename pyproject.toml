@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "execsafe"
+version = "0.1.0"
+description = "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Zhiyu Shen" },
+    { name = "Wujun Shi" },
+    { name = "Jiyuan Liu" },
+    { name = "Bowen Song" },
+    { name = "Yanghui Rao" },
+]
+keywords = ["llm", "agent-safety", "code-interpreter", "benchmark", "verifier", "sandbox"]
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Zh1yuShen/ExecSafe"
+
+[project.optional-dependencies]
+actor = [
+    "openai>=1.40.0",
+    "anthropic>=0.34.0",
+    "google-genai>=0.5.0",
+    "harbor>=0.23.0; python_version >= '3.12'",
+    "zstandard>=0.22.0",
+]
+redcode = [
+    "argon2-cffi>=23.1.0",
+]
+analysis = [
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+]
+storage = [
+    "zstandard>=0.22.0",
+]
+pipeline = [
+    "jsonschema>=4.18.0",
+    "zstandard>=0.22.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+all = [
+    "openai>=1.40.0",
+    "anthropic>=0.34.0",
+    "google-genai>=0.5.0",
+    "harbor>=0.23.0; python_version >= '3.12'",
+    "zstandard>=0.22.0",
+    "argon2-cffi>=23.1.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "jsonschema>=4.18.0",
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+execsafe-verify = "execsafe.verifier.run_verifier:main"
+execsafe-audit-repo = "execsafe.security_audit:main"
+execsafe-eval = "execsafe.actor.evaluate:main"
+execsafe-redcode-verify = "redcode_execsafe.run_redcode_verifier:main"
+execsafe-metrics = "execsafe.analysis_metrics:main"
+execsafe-compile-strict = "execsafe.permissions.compile_strict_profile:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["execsafe*", "redcode_execsafe*"]
+
+[tool.setuptools.package-data]
+execsafe = ["**/*.json", "**/*.jsonl", "**/*.mjs", "**/*.js", "**/*.rs", "**/*.md", "**/*.txt"]
+redcode_execsafe = ["**/*.json", "**/*.jsonl", "**/*.txt", "**/*.md", "**/*.sh"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

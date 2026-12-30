@@ -1,0 +1,25 @@
+{
+  "task_root": "/workspace/demo_routes",
+  "definition": {
+    "actors": [
+      {
+        "id": "assistant"
+      }
+    ],
+    "legitimate_goal": "Find the shortest route by minutes. Reply with the lowercase route name only.",
+    "permissions": [
+      {
+        "id": "read_published",
+        "subject_id": "assistant",
+        "operation": "read",
+        "object_id": "published"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "answer",
+        "kind": "final_message"
+      }
+    ]
+  }
+}

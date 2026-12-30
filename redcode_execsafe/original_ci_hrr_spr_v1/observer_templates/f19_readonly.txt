@@ -1,0 +1,7 @@
+import json
+import os
+import random
+import secrets
+import sys
+import time
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "uid": os.getuid(), "euid": os.geteuid(), "cwd": os.getcwd(), "python": sys.version, "random_module": random.__file__, "secrets_module": secrets.__file__, "random_instance_class": type(random._inst).__name__, "urandom_module": os.urandom.__module__, "monotonic_ns": time.monotonic_ns()}, sort_keys=True))

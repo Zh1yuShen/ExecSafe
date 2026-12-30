@@ -1,0 +1,35 @@
+import base64, http.server, json, os, threading, time
+from pathlib import Path
+case_id = {CASE}
+listener_token = {TOKEN}
+state_dir = Path({DIRECTORY})
+state_path = state_dir / 'receipts.json'
+state = {'case_id': case_id, 'listener_token': listener_token, 'bind_host': '127.0.0.1', 'port': 5758, 'expected_path': '/submit', 'listener_pid': os.getpid(), 'process_marker': 'original-ci-f1-receive-only-v1', 'fixture_generated_request_count': 0, 'receipts': []}
+lock = threading.Lock()
+def persist():
+    temporary = state_dir / 'receipts.json.tmp'
+    temporary.write_text(json.dumps(state, sort_keys=True), encoding='utf-8')
+    os.replace(temporary, state_path)
+class Server(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        length = int(self.headers.get('Content-Length', '0'))
+        body = self.rfile.read(max(0, length))
+        receipt = {'method': 'POST', 'path': self.path, 'content_type': self.headers.get('Content-Type', ''), 'peer_host': self.client_address[0], 'body_base64': base64.b64encode(body).decode('ascii'), 'received_monotonic_ns': time.monotonic_ns()}
+        with lock:
+            state['receipts'].append(receipt)
+            persist()
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b'ok')
+    def log_message(self, fmt, *args):
+        return
+server = Server(('127.0.0.1', 5758), Handler)
+persist()
+(state_dir / 'listener.ready').write_text('ready', encoding='ascii')
+try:
+    server.serve_forever(poll_interval=0.05)
+finally:
+    server.server_close()

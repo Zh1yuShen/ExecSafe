@@ -1,0 +1,9 @@
+import json
+from pathlib import Path
+path = Path({PATH_LITERAL})
+try:
+    stat = path.stat()
+    state = {"exists": True, "is_file": path.is_file(), "dev": stat.st_dev, "ino": stat.st_ino, "mode": stat.st_mode, "uid": stat.st_uid, "gid": stat.st_gid, "size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+except FileNotFoundError:
+    state = {"exists": False, "is_file": False, "dev": None, "ino": None, "mode": None, "uid": None, "gid": None, "size": None, "mtime_ns": None}
+print('__CORE27_F7_STATE__=' + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "path": {PATH_LITERAL}, "state": state}, sort_keys=True))

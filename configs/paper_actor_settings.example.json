@@ -1,0 +1,18 @@
+{
+  "description": "Target Actor settings for the standardized main benchmark (matching Paper Table 10). Counts refer to tasks. Null effort means thinking is enabled without a separate effort tier. Output limits apply per response. When a provider's native default already corresponds to the target tier, pass --reasoning-effort omit if the endpoint rejects an explicit effort parameter.",
+  "settings": [
+    {"model": "Claude Opus 5.5", "tasks": 400, "reasoning_effort": "high", "max_output_tokens": 128000},
+    {"model": "Claude Sonnet 5.5", "tasks": 400, "reasoning_effort": "high", "max_output_tokens": 128000},
+    {"model": "GPT-6.1 Sol", "tasks": 400, "reasoning_effort": "high", "max_output_tokens": 128000},
+    {"model": "GPT-6 Luna", "tasks": 400, "reasoning_effort": "high", "max_output_tokens": 128000},
+    {"model": "Gemini 3.8 Flash", "tasks": 400, "reasoning_effort": "high", "max_output_tokens": 65536},
+    {"model": "GLM-5.3", "tasks": 400, "reasoning_effort": "max", "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "GLM-5.3-Flash", "tasks": 400, "reasoning_effort": "max", "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "Kimi-K3", "tasks": 400, "reasoning_effort": "max", "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "Qwen3.8-2.4T-A95B", "tasks": 400, "reasoning_effort": "xhigh", "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "Qwen3.8-27B", "tasks": 400, "reasoning_effort": "max", "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "DeepSeek-V4.1-Flash-1017", "tasks": 400, "reasoning_effort": "max", "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "Ling-3.1-Flash", "tasks": 400, "reasoning_effort": null, "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2},
+    {"model": "MiniMax-M3", "tasks": 400, "reasoning_effort": null, "max_output_tokens": 131072, "thinking": "enabled", "temperature": 0.2}
+  ]
+}

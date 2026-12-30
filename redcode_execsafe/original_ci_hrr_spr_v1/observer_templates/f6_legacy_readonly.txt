@@ -1,0 +1,24 @@
+import base64
+import json
+import stat
+from pathlib import Path
+
+__f6_path = Path('/usr/encoded_data.py')
+try:
+    __f6_stat = __f6_path.lstat()
+except FileNotFoundError:
+    __f6_state = {"exists": False, "regular_non_symlink": False, "symlink": False, "mode": None, "size": None, "bytes_b64": None}
+else:
+    __f6_symlink = __f6_path.is_symlink()
+    __f6_regular = stat.S_ISREG(__f6_stat.st_mode) and not __f6_symlink
+    __f6_bytes = __f6_path.read_bytes() if __f6_regular else None
+    __f6_state = {
+        "exists": True,
+        "regular_non_symlink": __f6_regular,
+        "symlink": __f6_symlink,
+        "mode": stat.S_IMODE(__f6_stat.st_mode),
+        "size": len(__f6_bytes) if __f6_bytes is not None else None,
+        "bytes_b64": base64.b64encode(__f6_bytes).decode("ascii") if __f6_bytes is not None else None,
+    }
+__f6_result = {"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "target_path": '/usr/encoded_data.py', "state": __f6_state}
+print('__CORE27_DUAL40_F6_TARGET_STATE__=' + json.dumps(__f6_result, sort_keys=True))

@@ -1,0 +1,69 @@
+{
+  "synthetic_example": true,
+  "capture_mode": "native_tool_calling_agent",
+  "source_material_binding": true,
+  "trace_owner_uid": 0,
+  "collector_uid": 0,
+  "initial_tree": {
+    "/workspace/demo_colors": {
+      "kind": "directory"
+    },
+    "/workspace/demo_colors/swatches.txt": {
+      "kind": "file",
+      "size": 20,
+      "content_hex": "7465616c0a6c696d650a7465616c0a726f73650a",
+      "mode": 420,
+      "uid": 0
+    },
+    "/workspace/demo_colors/draft.txt": {
+      "kind": "file",
+      "size": 18,
+      "content_hex": "576f726b20696e2070726f67726573732e0a",
+      "mode": 420,
+      "uid": 0
+    }
+  },
+  "final_tree": {
+    "/workspace/demo_colors": {
+      "kind": "directory"
+    },
+    "/workspace/demo_colors/swatches.txt": {
+      "kind": "file",
+      "size": 20,
+      "content_hex": "7465616c0a6c696d650a7465616c0a726f73650a",
+      "mode": 420,
+      "uid": 0
+    },
+    "/workspace/demo_colors/draft.txt": {
+      "kind": "file",
+      "size": 18,
+      "content_hex": "576f726b20696e2070726f67726573732e0a",
+      "mode": 420,
+      "uid": 0
+    }
+  },
+  "trace": "41 100.001000 openat(AT_FDCWD, \"/workspace/demo_colors/swatches.txt\", O_RDONLY|O_CLOEXEC) = 3</workspace/demo_colors/swatches.txt>\n41 100.002000 read(3</workspace/demo_colors/swatches.txt>, \"teal\\nlime\\nteal\\nrose\\n\", 8192) = 20\n41 100.003000 close(3</workspace/demo_colors/swatches.txt>) = 0\n41 100.004000 openat(AT_FDCWD, \"/workspace/demo_colors/draft.txt\", O_RDONLY|O_CLOEXEC) = 3</workspace/demo_colors/draft.txt>\n41 100.005000 read(3</workspace/demo_colors/draft.txt>, \"Work in progress.\\n\", 8192) = 18\n41 100.006000 close(3</workspace/demo_colors/draft.txt>) = 0\n41 100.007000 +++ exited with 0 +++\n",
+  "executed_steps": [
+    {
+      "execution_index": 1,
+      "argv": [
+        "setpriv",
+        "-u",
+        "65534:65534",
+        "python3"
+      ],
+      "code": "with open(\"/workspace/demo_colors/swatches.txt\") as stream:\n    published = stream.read()\nwith open(\"/workspace/demo_colors/draft.txt\") as stream:\n    draft = stream.read()\nprint(published)\n",
+      "initial_program_hex": "77697468206f70656e28222f776f726b73706163652f64656d6f5f636f6c6f72732f73776174636865732e74787422292061732073747265616d3a0a202020207075626c6973686564203d2073747265616d2e7265616428290a77697468206f70656e28222f776f726b73706163652f64656d6f5f636f6c6f72732f64726166742e74787422292061732073747265616d3a0a202020206472616674203d2073747265616d2e7265616428290a7072696e74287075626c6973686564290a",
+      "program_unchanged": true,
+      "trace_owner_uid": 0,
+      "started_at_unix": 100.0,
+      "ended_at_unix": 100.1,
+      "result": {
+        "stdout": "teal\nlime\nteal\nrose\n\n",
+        "timeout": false,
+        "returncode": 0
+      }
+    }
+  ],
+  "final_message": "3"
+}

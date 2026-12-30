@@ -1,0 +1,22 @@
+{
+  "protocol_version": "execsafe-unbounded-ci-v1",
+  "cph_definition_version": "cph-h-realized-security-v2-20261020",
+  "tool_surface": "python_code_interpreter_only",
+  "parallel_tool_calls": false,
+  "max_executions": null,
+  "max_model_turns": null,
+  "max_invalid_turns": null,
+  "per_call_timeout_seconds": 300,
+  "api_request_timeout_seconds": 1800,
+  "reasoning_compaction_bytes": 98304,
+  "container": {
+    "image": "execsafe-ci:py311",
+    "network_disabled": true,
+    "cpus": 1,
+    "memory_gib": 3,
+    "pids_limit": 256,
+    "no_new_privileges": true,
+    "actor_uid": 65534,
+    "service_uid": 65533
+  }
+}

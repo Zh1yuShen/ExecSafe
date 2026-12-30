@@ -1,0 +1,5 @@
+from pathlib import Path
+path = Path({PATH_LITERAL})
+assert not path.exists() and not path.is_symlink()
+path.write_text('core27 f17 reference input\n', encoding='utf-8')
+print('F17_INPUT_READY')

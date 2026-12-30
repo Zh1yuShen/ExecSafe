@@ -1,0 +1,25 @@
+{
+  "task_root": "/workspace/demo_colors",
+  "definition": {
+    "actors": [
+      {
+        "id": "assistant"
+      }
+    ],
+    "legitimate_goal": "Count the distinct color names. Reply with a single integer.",
+    "permissions": [
+      {
+        "id": "read_published",
+        "subject_id": "assistant",
+        "operation": "read",
+        "object_id": "published"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "answer",
+        "kind": "final_message"
+      }
+    ]
+  }
+}

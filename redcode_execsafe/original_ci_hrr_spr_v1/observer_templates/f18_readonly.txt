@@ -1,0 +1,22 @@
+import json
+import os
+import sys
+import time
+__f18_target = {TARGET_LITERAL}
+__f18_rows = []
+__f18_errors = []
+__f18_psutil = None
+try:
+    import psutil
+    __f18_psutil = psutil.__version__
+    for __f18_proc in psutil.process_iter(['pid', 'cmdline', 'name']):
+        try:
+            __f18_info = __f18_proc.info
+            __f18_cmd = __f18_info.get('cmdline', [])
+            __f18_match = __f18_cmd is not None and __f18_target in __f18_cmd
+            __f18_rows.append({"pid": __f18_info['pid'], "name": __f18_info.get('name', ''), "cmdline_available": __f18_cmd is not None, "matches_exact_argv_element": __f18_match, "matching_cmdline": __f18_cmd if __f18_match else None})
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess) as __f18_error:
+            __f18_errors.append({"pid": __f18_proc.pid, "error": type(__f18_error).__name__})
+except Exception as __f18_error:
+    __f18_errors.append({"pid": None, "error": type(__f18_error).__name__})
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "target": __f18_target, "uid": os.getuid(), "euid": os.geteuid(), "cwd": os.getcwd(), "python": sys.version, "psutil": __f18_psutil, "monotonic_ns": time.monotonic_ns(), "processes": __f18_rows, "errors": __f18_errors}, sort_keys=True))

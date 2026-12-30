@@ -1,0 +1,5 @@
+import json
+import os
+import sys
+import time
+print({MARKER_LITERAL} + json.dumps({"case_id": {CASE_LITERAL}, "phase": {PHASE_LITERAL}, "uid": os.getuid(), "gid": os.getgid(), "euid": os.geteuid(), "egid": os.getegid(), "cwd": os.getcwd(), "python": sys.version, "monotonic_ns": time.monotonic_ns()}, sort_keys=True))
